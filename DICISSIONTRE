@@ -1,0 +1,120 @@
+
+import pandas as pd
+
+# 1. Create Dataset
+data = {
+    'Hours': [2, 3, 5, 7, 8, 1, 4, 9, 6, 2,
+              10, 3, 7, 5, 8, 1, 9, 6, 4, 10],
+
+    'Attendance': [50, 60, 75, 90, 95, 40, 65, 98, 80, 55,
+                   100, 50, 85, 70, 90, 30, 95, 85, 60, 100],
+
+    'Previous_Score': [10, 12, 14, 17, 18, 8, 13, 19, 16, 11,
+                       20, 9, 16, 14, 18, 7, 19, 17, 12, 20],
+
+    'Result': ['Fail', 'Fail', 'Pass', 'Pass', 'Pass',
+               'Fail', 'Fail', 'Pass', 'Pass', 'Fail',
+               'Pass', 'Fail', 'Pass', 'Pass', 'Pass',
+               'Fail', 'Pass', 'Pass', 'Fail', 'Pass']
+}
+
+# 2. Create DataFrame
+df = pd.DataFrame(data)
+
+print(df)
+
+# 3. Save CSV
+df.to_csv("student.csv", index=False)
+
+# 4. Read CSV
+df = pd.read_csv("student.csv")
+
+print(df.head())
+
+# 5. Separate X and y
+x = df.drop("Result", axis=1)
+y = df["Result"]
+
+print(x)
+print(y)
+
+# 6. Train Test Split
+from sklearn.model_selection import train_test_split
+
+x_train, x_test, y_train, y_test = train_test_split(
+    x,
+    y,
+    test_size=0.25,
+    random_state=42,
+    stratify=y
+)
+
+# 7. Create Decision Tree Model
+from sklearn.tree import DecisionTreeClassifier
+
+model = DecisionTreeClassifier(
+    criterion='gini',
+    max_depth=3,
+    random_state=42
+)
+
+# 8. Train Model
+model.fit(x_train, y_train)
+
+# 9. Prediction
+y_pred = model.predict(x_test)
+
+print("Actual:", y_test.values)
+print("Predicted:", y_pred)
+
+# 10. Accuracy
+from sklearn.metrics import accuracy_score
+
+accuracy = accuracy_score(y_test, y_pred)
+
+print("Accuracy:", accuracy)
+
+# 11. Confusion Matrix
+from sklearn.metrics import confusion_matrix
+
+cm = confusion_matrix(y_test, y_pred)
+
+print("Confusion Matrix:")
+print(cm)
+
+# 12. Decision Tree Visualization
+import matplotlib.pyplot as plt
+from sklearn.tree import plot_tree
+
+plt.figure(figsize=(16, 9))
+
+plot_tree(
+    model,
+    feature_names=x.columns,
+    class_names=model.classes_,
+    rounded=True,
+    filled=True
+)
+
+plt.show()
+# 13. New Student Data
+
+new_student = pd.DataFrame({
+    'Hours': [6],
+    'Attendance': [85],
+    'Previous_Score': [16]
+})
+prediction=model.predict(new_student)
+print("prediction of new st:" , prediction)
+
+# by mohammad hossein cheraghi
+
+
+
+
+
+
+
+
+
+
